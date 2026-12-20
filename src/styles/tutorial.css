@@ -70,6 +70,26 @@
   row-gap: 8px;
   align-items: start;
 }
+
+.tutorial .lesson blockquote {
+  margin: 1.4em 0;
+  padding: .85em 1.15em;
+  border-inline-start: 3px solid #7795da;
+  background: #f5f8fe;
+  color: #354967;
+  font-size: .95em;
+}
+.tutorial .lesson blockquote .pair:last-child { margin-bottom: 0; }
+.tutorial .lesson blockquote a { text-decoration: underline; text-underline-offset: .16em; }
+.tutorial .task-list ol { margin: 0; padding-inline-start: 1.55em; }
+.tutorial .task-list li::marker { color: var(--blue); font-weight: 600; }
+.tutorial .task-list li:last-child { margin-bottom: 0; }
+.tutorial .lesson hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2em auto;
+  width: 30%;
+}
 .tutorial .lesson strong { font-weight: 650; color: var(--ink); }
 .tutorial .lesson h2 {
   margin: 48px 0 16px;
@@ -106,6 +126,7 @@
   .tutorial { font-size: 16.5px; line-height: 1.88; }
   .tutorial h1 { margin: 25px auto 22px; }
   .tutorial .language-switch a { padding: 4px 10px; font-size: 13px; }
+  .tutorial .lesson blockquote { padding: .7em .9em; }
   .tutorial .lesson h2 { margin-top: 32px; gap: 10px; }
   .tutorial .lesson h2 .chapter-number { font-size: 15px; }
   .tutorial figure { margin: 25px 0; }

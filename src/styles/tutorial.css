@@ -1,0 +1,229 @@
+/* Long-form, bilingual posts. Other blog posts keep the base theme. */
+.tutorial {
+  --ink: #142b54;
+  --blue: #204fcb;
+  --quiet: #53647e;
+  --rule: #d6dff0;
+  --measure: 720px;
+  color: #1c2b42;
+  font-size: 17px;
+  line-height: 1.92;
+  overflow-wrap: break-word;
+  scroll-margin-top: 90px;
+}
+.tutorial[data-mode="compare"] { --measure: 100%; }
+.tutorial a { color: var(--blue); }
+.tutorial :is(a, button):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.tutorial [lang="en"] { line-height: 1.73; }
+.tutorial .reader-bar,
+.tutorial .after-lesson {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.tutorial .reader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgb(255 255 255 / 97%);
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.tutorial .all-posts { white-space: nowrap; }
+.tutorial .language-switch { display: flex; gap: 2px; }
+.tutorial .language-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 14px;
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 5px;
+  font-weight: 550;
+}
+.tutorial .language-switch a:hover { background: #edf3ff; color: var(--blue); text-decoration: none; }
+.tutorial .language-switch a[aria-current] { background: var(--blue); color: white; }
+.tutorial .lesson-intro {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 42px 0 38px;
+}
+.tutorial .lesson-intro img { width: 100%; height: auto; }
+.tutorial .kicker,
+.tutorial .chapter-number {
+  letter-spacing: .105em;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.tutorial .kicker span { padding: 0 5px; color: #91a8d5; }
+.tutorial h1 {
+  font-size: clamp(36px, 4.5vw, 48px);
+  line-height: 1.18;
+  color: var(--ink);
+  margin: 15px 0 20px;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.tutorial .second-title { color: var(--ink); font-weight: 600; font-size: 22px; margin: -12px 0 14px; }
+.tutorial .dek { color: #3d506c; font-size: 18px; line-height: 1.75; text-wrap: pretty; }
+.tutorial .byline { display: flex; gap: 14px; align-items: center; font-size: 14px; color: var(--quiet); margin-top: 22px; }
+.tutorial .byline a { font-weight: 600; color: var(--ink); }
+.tutorial .byline time { border-left: 1px solid #b5c3de; padding-left: 14px; line-height: 1; }
+.tutorial .chapter-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--rule);
+  padding: 16px 0;
+  margin-bottom: 44px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.tutorial .chapter-index a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.tutorial .chapter-index a:first-child { padding-left: 0; }
+.tutorial .chapter-index a:last-child { padding-right: 0; }
+.tutorial .chapter-index a + a { border-left: 1px solid var(--rule); }
+.tutorial .chapter-index a:hover { color: var(--blue); text-decoration: none; }
+.tutorial .chapter-index [aria-hidden] { font-size: 19px; font-weight: 400; margin-left: auto; color: var(--blue); }
+.tutorial .chapter-index small { display: block; color: var(--quiet); font-weight: 400; }
+.tutorial .lesson, .tutorial .after-lesson { max-width: var(--measure); margin-inline: auto; }
+.tutorial .lesson [id] { scroll-margin-top: 80px; }
+.tutorial .pair { margin: 0 0 1.12em; }
+.tutorial .pair > [lang] { display: block; min-width: 0; }
+.tutorial[data-mode="zh"] .pair > [lang="en"],
+.tutorial[data-mode="en"] .pair > [lang="zh-CN"] { display: none; }
+.tutorial[data-mode="compare"] .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  row-gap: 8px;
+  align-items: start;
+}
+.tutorial .lesson strong { font-weight: 650; color: var(--ink); }
+.tutorial .lesson h2 {
+  margin: 58px 0 22px;
+  border-top: 1px solid var(--rule);
+  padding-top: 26px;
+  color: var(--ink);
+  font-size: clamp(24px, 3vw, 30px);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.tutorial .lesson h2 .chapter-number {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  line-height: 1.45;
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+.tutorial .lesson h2 .chapter-number::after { content: ""; width: 40px; height: 2px; background: currentColor; }
+.tutorial .lesson h3 { font-size: 21px; margin: 36px 0 14px; color: var(--ink); letter-spacing: -.015em; }
+.tutorial .lesson :is(h2,h3) [lang] { line-height: 1.45; }
+.tutorial figure { max-width: 720px; margin: 32px auto 36px; }
+.tutorial figure .diagram { display: block; cursor: zoom-in; }
+.tutorial figure img { display: block; width: 100%; height: auto; }
+.tutorial figcaption.pair { color: var(--quiet); font-size: 14px; line-height: 1.7; margin: 10px 0 0; }
+.tutorial figcaption b { color: var(--blue); margin-right: 10px; }
+.tutorial blockquote.example {
+  margin: 16px 0;
+  padding: 16px 22px;
+  color: #203961;
+  font-size: 16px;
+  border-left: 3px solid #6184e1;
+  background: #f2f6ff;
+}
+.tutorial blockquote.example + p { margin-top: 24px; }
+.tutorial .after-lesson { margin-top: 40px; padding-top: 19px; border-top: 1px solid var(--rule); }
+@media (max-width: 840px) {
+  .tutorial .lesson-intro { gap: 10px; padding: 32px 0; }
+  .tutorial .chapter-index a { gap: 8px; padding: 0 12px; font-size: 14px; }
+}
+@media (max-width: 720px) {
+  .tutorial { font-size: 16.5px; line-height: 1.88; }
+  .tutorial .lesson-intro { grid-template-columns: 1fr; gap: 18px; padding: 28px 0 20px; }
+  .tutorial .lesson-intro img { width: min(90%, 360px); margin-inline: auto; }
+  .tutorial .dek { font-size: 16.5px; }
+  .tutorial h1 { margin: 11px 0 15px; font-size: clamp(28px, 8.4vw, 38px); }
+  .tutorial .byline { margin-top: 14px; font-size: 13px; }
+  .tutorial .language-switch a { padding: 4px 10px; font-size: 13px; }
+  .tutorial .chapter-index { grid-template-columns: 1fr; margin-bottom: 28px; padding: 8px 0; }
+  .tutorial .chapter-index a { gap: 12px; padding: 6px 0; font-size: 15px; }
+  .tutorial .chapter-index a + a { border-left: 0; }
+  .tutorial .chapter-index small { display: inline; margin-left: 8px; }
+  .tutorial .lesson h2 { margin: 38px 0 16px; padding-top: 20px; }
+  .tutorial .lesson h3 { margin-top: 28px; font-size: 19px; }
+  .tutorial blockquote.example { padding: 14px 16px; }
+  .tutorial figure { margin: 25px 0; }
+  .tutorial figure .diagram { margin-inline: -10px; }
+  .tutorial figcaption.pair { font-size: 13px; }
+  .tutorial[data-mode="compare"] .pair { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .tutorial[data-mode="compare"] .pair > [lang="en"] { color: var(--quiet); font-size: .94em; }
+}
+@media (max-width: 360px) {
+  .tutorial .language-switch a { padding-inline: 7px; }
+  .tutorial .chapter-index small { display: block; margin-left: 0; }
+}
+@media print {
+  .tutorial .reader-bar, .tutorial .after-lesson { display: none; }
+  .tutorial figure, .tutorial blockquote { break-inside: avoid; }
+  .tutorial :is(h2,h3) { break-after: avoid; }
+}
+
+.tutorial .plot-demo fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; text-align: center; }
+.tutorial .plot-demo legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tutorial .plot-demo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tutorial .plot-demo label {
+  display: inline-block;
+  padding: 6px 13px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--quiet);
+  border-bottom: 2px solid transparent;
+}
+.tutorial .plot-demo input:focus-visible + label { outline: 2px solid var(--blue); }
+.tutorial .plot-demo input:checked + label { color: var(--blue); border-color: currentColor; }
+.tutorial #apart:checked ~ .shared,
+.tutorial #together:checked ~ .separate { display: none; }
+.tutorial .diagram-viewer {
+  width: min(1024px, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.tutorial .diagram-viewer::backdrop { background: rgb(11 28 59 / 65%); }
+.tutorial .diagram-viewer form { position: sticky; top: 0; background: white; display: flex; justify-content: flex-end; }
+.tutorial .diagram-viewer button {
+  font: inherit;
+  cursor: pointer;
+  padding: 6px 18px;
+  border: 0;
+  color: var(--blue);
+  background: white;
+}
+.tutorial .diagram-viewer div { overflow-x: auto; }
+.tutorial .diagram-viewer img { display: block; width: 100%; min-width: 660px; }
+body:has(.diagram-viewer[open]) { overflow: hidden; }
+@media (max-width: 410px) {
+  .tutorial .plot-demo label { font-size: 13px; padding-inline: 8px; }
+}

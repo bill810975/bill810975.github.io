@@ -8,6 +8,13 @@ const entrySchema = z.object({
   arxivUrl: z.string().url().optional(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
+  tutorial: z.object({
+    zhTitle: z.string(),
+    zhSummary: z.string(),
+    cover: z.string(),
+    coverAlt: z.string(),
+    chapters: z.array(z.object({ id: z.string(), zh: z.string(), en: z.string() })),
+  }).optional(),
 });
 
 export const collections = {

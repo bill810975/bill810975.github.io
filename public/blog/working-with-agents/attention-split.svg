@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="title">
+<title id="title">Of the remaining attention, focused work uses all for the task, exercise might use 30 percent with 70 percent for other thoughts, and a break leaves it free to wander.</title>
+<defs>
+<marker id="head" markerWidth="7" markerHeight="7" refX="5.3" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#204fcb" stroke-width="1.4" stroke-linecap="round"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(31)"><rect width="9" height="9" fill="#e1ebff"/><path d="M0 0 V9" stroke="#9dbaff" stroke-width="3"/></pattern>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse" x="7" y="7"><circle cx="1" cy="1" r="0.88" fill="#d7e1f1"/></pattern>
+</defs>
+<rect x="0" y="0" width="720" height="290" rx="0" fill="#f8faff" stroke="none" stroke-width="1.5"/><rect x="0" y="0" width="720" height="290" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.5"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="32" y="28" width="16" height="16" rx="2" fill="#204fcb" stroke="none" stroke-width="1.5"/>
+<text x="59" y="43" font-size="18" text-anchor="start" fill="#142b54" font-weight="600">Current activity</text>
+<rect x="240" y="28" width="16" height="16" rx="2" fill="#b6e6de" stroke="none" stroke-width="1.5"/>
+<text x="267" y="43" font-size="18" text-anchor="start" fill="#142b54" font-weight="600">Other thoughts</text>
+<text x="687" y="42" font-size="15" font-weight="700" fill="#485e7e" text-anchor="end" letter-spacing="1.25">ILLUSTRATION</text>
+<text x="32" y="103" font-size="20" text-anchor="start" fill="#142b54" font-weight="600">Focused work</text>
+<rect x="202" y="75" width="486" height="42" rx="4" fill="#b6e6de" stroke="none" stroke-width="1.5"/>
+<rect x="202" y="75" width="486" height="42" rx="4" fill="#204fcb" stroke="none" stroke-width="1.5"/>
+<text x="445" y="103" font-size="20" text-anchor="middle" fill="white" font-weight="700">100%</text>
+<text x="32" y="170" font-size="20" text-anchor="start" fill="#142b54" font-weight="600">Exercise</text>
+<rect x="202" y="142" width="486" height="42" rx="4" fill="#b6e6de" stroke="none" stroke-width="1.5"/>
+<rect x="202" y="142" width="145.79999999999998" height="42" rx="0" fill="#204fcb" stroke="none" stroke-width="1.5"/>
+<text x="274.9" y="170" font-size="20" text-anchor="middle" fill="white" font-weight="700">30%</text>
+<text x="517.9000000000001" y="170" font-size="20" text-anchor="middle" fill="#10554f" font-weight="700">70%</text>
+<text x="32" y="237" font-size="20" text-anchor="start" fill="#142b54" font-weight="600">A break</text>
+<rect x="202" y="209" width="486" height="42" rx="4" fill="#b6e6de" stroke="none" stroke-width="1.5"/>
+<rect x="202" y="209" width="0" height="42" rx="0" fill="#204fcb" stroke="none" stroke-width="1.5"/>
+<text x="445" y="237" font-size="20" text-anchor="middle" fill="#10554f" font-weight="700">100%</text>
+<path d="M202 260 v5 H688 v-5" stroke="#485e7e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="445" y="284" font-size="16" text-anchor="middle" fill="#485e7e" font-weight="500">Available attention</text>
+</g>
+</svg>

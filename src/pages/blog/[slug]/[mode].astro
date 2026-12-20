@@ -1,0 +1,15 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Tutorial from '../../../layouts/Tutorial.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !!data.tutorial && !data.draft);
+  return posts.flatMap((post) => ['en', 'compare'].map((mode) => ({
+    params: { slug: post.id, mode }, props: { post },
+  })));
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content } = await render(post);
+---
+<Tutorial post={post} mode={Astro.params.mode === 'en' ? 'en' : 'compare'}><Content /></Tutorial>

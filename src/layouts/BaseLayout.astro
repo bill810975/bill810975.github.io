@@ -3,11 +3,17 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  lang?: string;
+  image?: string;
+  math?: boolean;
   description?: string;
 }
 
 const {
   title,
+  lang = 'en',
+  image = '/icon-512.png',
+  math = true,
   description = 'Muheng Li is an undergraduate in the Yao Class at Tsinghua University working on AI systems and computer architecture: AI accelerators, LLM inference, and GPU kernels.',
 } = Astro.props as Props;
 
@@ -25,7 +31,7 @@ const nav = [
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,9 +44,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta property="og:image" content={`${Astro.url.origin}/icon-512.png`} />
+    <meta property="og:image" content={new URL(image, Astro.url).href} />
     <link rel="canonical" href={Astro.url.href} />
-    {isBlogPost && (
+    <slot name="head" />
+    {isBlogPost && math && (
       <>
         <script is:inline>
           window.MathJax = {

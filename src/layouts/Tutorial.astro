@@ -5,7 +5,7 @@ import '../styles/tutorial.css';
 
 interface Props {
   post: CollectionEntry<'blog'>;
-  mode: 'zh' | 'en' | 'compare';
+  mode: 'zh' | 'en';
 }
 
 const { post, mode } = Astro.props;
@@ -18,18 +18,17 @@ const base = `/blog/${id}/`;
 const modes = [
   { code: 'zh', label: '中文', path: base, lang: 'zh-CN' },
   { code: 'en', label: 'English', path: base + 'en/', lang: 'en' },
-  { code: 'compare', label: '中英对照', path: base + 'compare/', lang: 'zh-CN' },
 ];
 ---
 <BaseLayout title={title} lang={english ? 'en' : 'zh-CN'} description={summary} math={false} image={tutorial.cover}>
   <Fragment slot="head">
-    {modes.slice(0, 2).map(item =>
+    {modes.map(item =>
       <link rel="alternate" hreflang={item.lang} href={new URL(item.path, Astro.url)} />)}
   </Fragment>
   <article class="tutorial" data-mode={mode} id="top">
     <div class="reader-bar">
       <a class="all-posts" href="/blog/" lang="en"><span aria-hidden="true">←</span> Blog</a>
-      <nav class="language-switch" aria-label={english ? 'Reading mode' : '阅读模式'}>
+      <nav class="language-switch" aria-label={english ? 'Language' : '语言'}>
         {modes.map(item => (
           <a href={item.path} lang={item.lang} aria-current={item.code === mode ? 'page' : undefined}>{item.label}</a>
         ))}
@@ -67,7 +66,7 @@ const modes = [
     if (event.target === viewer) viewer.close();
   });
 
-  // Preserve the current passage when following a reading-mode link.
+  // Preserve the current passage when switching languages.
   const links = document.querySelectorAll<HTMLAnchorElement>('.language-switch a');
   const passages = Array.from(document.querySelectorAll<HTMLElement>('.lesson > [id]'));
   function syncPassage() {

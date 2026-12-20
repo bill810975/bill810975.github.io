@@ -1,29 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="720" height="316" role="img" aria-labelledby="title">
-<title id="title">Four questions about giving a talk, evaluating a report, spotting a research opportunity and judging an implementation.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 393" width="720" height="393" role="img" aria-labelledby="title">
+<title id="title">Slides are judged against the planned talk, reports against their evidence, research methods against the question, and implementations against their constraints.</title>
 <defs>
-<marker id="head" markerWidth="7" markerHeight="7" refX="5.3" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#204fcb" stroke-width="1.4" stroke-linecap="round"/></marker>
-<pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(31)"><rect width="9" height="9" fill="#e1ebff"/><path d="M0 0 V9" stroke="#9dbaff" stroke-width="3"/></pattern>
-<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse" x="7" y="7"><circle cx="1" cy="1" r="0.88" fill="#d7e1f1"/></pattern>
+<marker id="head" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#204cc4" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="green" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#096c64" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(31)"><rect width="9" height="9" fill="#e3ebff"/><path d="M0 0 V9" stroke="#a8c0fa" stroke-width="3"/></pattern>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse" x="7" y="7"><circle cx="1" cy="1" r="0.9" fill="#d4dff2"/></pattern>
 </defs>
-<rect x="0" y="0" width="720" height="316" rx="0" fill="#f8faff" stroke="none" stroke-width="1.5"/><rect x="0" y="0" width="720" height="316" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="720" height="393" rx="0" fill="#f8faff" stroke="none" stroke-width="1.4"/><rect x="0" y="0" width="720" height="393" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.4"/>
 <g font-family="Helvetica Neue, Arial, sans-serif">
-<text x="29" y="36" font-size="15" font-weight="700" fill="#204fcb" text-anchor="start" letter-spacing="1.25">TASK</text>
-<text x="213" y="36" font-size="15" font-weight="700" fill="#204fcb" text-anchor="start" letter-spacing="1.25">WHAT I ASK MYSELF</text>
-<rect x="16" y="54" width="688" height="55" rx="4" fill="#e8efff" stroke="none" stroke-width="1.5"/>
-<g transform="translate(27 67) scale(0.92)"><path d="M2 4 H30 V23 H2 Z M16 24 V30 M10 30 H22 M7 17 L13 11 L18 15 L25 9" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
-<text x="70" y="88" font-size="19" text-anchor="start" fill="#142b54" font-weight="700">Slides</text>
-<text x="213" y="88" font-size="19" text-anchor="start" fill="#142b54" font-weight="500">How would I give this talk with these slides?</text>
-<rect x="16" y="117" width="688" height="55" rx="4" fill="#ffffff" stroke="none" stroke-width="1.5"/>
-<g transform="translate(27 130) scale(0.92)"><path d="M5 2 H21 L28 9 V30 H5 Z M21 2 V9 H28 M11 14 H22 M11 19 H22 M11 24 H18" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
-<text x="70" y="151" font-size="19" text-anchor="start" fill="#142b54" font-weight="700">Report</text>
-<text x="213" y="151" font-size="19" text-anchor="start" fill="#142b54" font-weight="500">What makes one report better than another?</text>
-<rect x="16" y="180" width="688" height="55" rx="4" fill="#e8efff" stroke="none" stroke-width="1.5"/>
-<g transform="translate(27 193) scale(0.92)"><path d="M24 14 A10 10 0 1 1 4 14 A10 10 0 1 1 24 14 M21 21 L30 30" stroke="#204fcb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
-<text x="70" y="214" font-size="19" text-anchor="start" fill="#142b54" font-weight="700">Research</text>
-<text x="213" y="214" font-size="19" text-anchor="start" fill="#142b54" font-weight="500">What opportunity do I see? How would I test it?</text>
-<rect x="16" y="243" width="688" height="55" rx="4" fill="#ffffff" stroke="none" stroke-width="1.5"/>
-<g transform="translate(27 256) scale(0.92)"><path d="M2 4 H30 V28 H2 Z M8 11 L13 16 L8 21 M17 21 H24" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
-<text x="70" y="277" font-size="19" text-anchor="start" fill="#142b54" font-weight="700">Engineering</text>
-<text x="213" y="277" font-size="19" text-anchor="start" fill="#142b54" font-weight="500">What would an elegant implementation look like?</text>
+<text x="25" y="37" font-size="16" font-weight="700" fill="#204cc4" text-anchor="start" letter-spacing="1">TASK</text>
+<text x="179" y="37" font-size="16" font-weight="700" fill="#204cc4" text-anchor="start" letter-spacing="1">BEFORE EXECUTION</text>
+<text x="420" y="37" font-size="16" font-weight="700" fill="#096c64" text-anchor="start" letter-spacing="1">REVIEW CRITERION</text>
+<rect x="12" y="55" width="696" height="77" rx="3" fill="#eaf0ff" stroke="none" stroke-width="1.4"/>
+<text x="25" y="101" font-size="20" font-weight="700" fill="#142b54" text-anchor="start" >Slides</text>
+<text x="179" y="87" font-size="19" font-weight="500" fill="#425777" text-anchor="start" >Talk outline and</text>
+<text x="179" y="112" font-size="19" font-weight="500" fill="#425777" text-anchor="start" >audience background</text>
+<text x="420" y="87" font-size="19" font-weight="500" fill="#142b54" text-anchor="start" >Each premise appears</text>
+<text x="420" y="112" font-size="19" font-weight="500" fill="#142b54" text-anchor="start" >before its first use.</text>
+<rect x="12" y="136" width="696" height="77" rx="3" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="25" y="182" font-size="20" font-weight="700" fill="#142b54" text-anchor="start" >Report</text>
+<text x="179" y="168" font-size="19" font-weight="500" fill="#425777" text-anchor="start" >Claims and</text>
+<text x="179" y="193" font-size="19" font-weight="500" fill="#425777" text-anchor="start" >supporting material</text>
+<text x="420" y="168" font-size="19" font-weight="500" fill="#142b54" text-anchor="start" >The evidence supports</text>
+<text x="420" y="193" font-size="19" font-weight="500" fill="#142b54" text-anchor="start" >each conclusion.</text>
+<rect x="12" y="217" width="696" height="77" rx="3" fill="#eaf0ff" stroke="none" stroke-width="1.4"/>
+<text x="25" y="263" font-size="20" font-weight="700" fill="#142b54" text-anchor="start" >Research</text>
+<text x="179" y="249" font-size="19" font-weight="500" fill="#425777" text-anchor="start" >Hypotheses and</text>
+<text x="179" y="274" font-size="19" font-weight="500" fill="#425777" text-anchor="start" >proposed method</text>
+<text x="420" y="249" font-size="19" font-weight="500" fill="#142b54" text-anchor="start" >The method distinguishes</text>
+<text x="420" y="274" font-size="19" font-weight="500" fill="#142b54" text-anchor="start" >competing explanations.</text>
+<rect x="12" y="298" width="696" height="77" rx="3" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="25" y="344" font-size="20" font-weight="700" fill="#142b54" text-anchor="start" >Engineering</text>
+<text x="179" y="330" font-size="19" font-weight="500" fill="#425777" text-anchor="start" >Required behavior</text>
+<text x="179" y="355" font-size="19" font-weight="500" fill="#425777" text-anchor="start" >and constraints</text>
+<text x="420" y="330" font-size="19" font-weight="500" fill="#142b54" text-anchor="start" >The code passes tests for</text>
+<text x="420" y="355" font-size="19" font-weight="500" fill="#142b54" text-anchor="start" >behavior and constraints.</text>
+<path d="M163 55V375 M404 55V375" stroke="#bccbe6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" fill="none" />
 </g>
 </svg>

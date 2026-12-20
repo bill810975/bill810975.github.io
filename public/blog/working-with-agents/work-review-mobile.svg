@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 538" width="460" height="538" role="img" aria-labelledby="title">
+<title id="title">Slides are judged against the planned talk, reports against their evidence, research methods against the question, and implementations against their constraints.</title>
+<defs>
+<marker id="head" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#204cc4" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="green" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#096c64" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(31)"><rect width="9" height="9" fill="#e3ebff"/><path d="M0 0 V9" stroke="#a8c0fa" stroke-width="3"/></pattern>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse" x="7" y="7"><circle cx="1" cy="1" r="0.9" fill="#d4dff2"/></pattern>
+</defs>
+<rect x="0" y="0" width="460" height="538" rx="0" fill="#f8faff" stroke="none" stroke-width="1.4"/><rect x="0" y="0" width="460" height="538" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.4"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="12" y="12" width="436" height="120" rx="5" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<rect x="14" y="14" width="432" height="32" rx="0" fill="#e7efff" stroke="none" stroke-width="1.4"/>
+<text x="25" y="37" font-size="20" font-weight="700" fill="#193c84" text-anchor="start" >Slides</text>
+<text x="26" y="77" font-size="17" font-weight="700" fill="#204cc4" text-anchor="start" >Input</text>
+<text x="103" y="77" font-size="17" font-weight="500" fill="#142b54" text-anchor="start" >Outline and audience background</text>
+<text x="26" y="110" font-size="17" font-weight="700" fill="#096c64" text-anchor="start" >Review</text>
+<text x="103" y="110" font-size="17" font-weight="500" fill="#142b54" text-anchor="start" >Each premise appears before its first use.</text>
+<rect x="12" y="142" width="436" height="120" rx="5" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<rect x="14" y="144" width="432" height="32" rx="0" fill="#e7efff" stroke="none" stroke-width="1.4"/>
+<text x="25" y="167" font-size="20" font-weight="700" fill="#193c84" text-anchor="start" >Report</text>
+<text x="26" y="207" font-size="17" font-weight="700" fill="#204cc4" text-anchor="start" >Input</text>
+<text x="103" y="207" font-size="17" font-weight="500" fill="#142b54" text-anchor="start" >Claims and supporting material</text>
+<text x="26" y="240" font-size="17" font-weight="700" fill="#096c64" text-anchor="start" >Review</text>
+<text x="103" y="240" font-size="17" font-weight="500" fill="#142b54" text-anchor="start" >Evidence supports each conclusion.</text>
+<rect x="12" y="272" width="436" height="120" rx="5" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<rect x="14" y="274" width="432" height="32" rx="0" fill="#e7efff" stroke="none" stroke-width="1.4"/>
+<text x="25" y="297" font-size="20" font-weight="700" fill="#193c84" text-anchor="start" >Research</text>
+<text x="26" y="337" font-size="17" font-weight="700" fill="#204cc4" text-anchor="start" >Input</text>
+<text x="103" y="337" font-size="17" font-weight="500" fill="#142b54" text-anchor="start" >Hypotheses and proposed method</text>
+<text x="26" y="370" font-size="17" font-weight="700" fill="#096c64" text-anchor="start" >Review</text>
+<text x="103" y="370" font-size="17" font-weight="500" fill="#142b54" text-anchor="start" >The method distinguishes the hypotheses.</text>
+<rect x="12" y="402" width="436" height="120" rx="5" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<rect x="14" y="404" width="432" height="32" rx="0" fill="#e7efff" stroke="none" stroke-width="1.4"/>
+<text x="25" y="427" font-size="20" font-weight="700" fill="#193c84" text-anchor="start" >Engineering</text>
+<text x="26" y="467" font-size="17" font-weight="700" fill="#204cc4" text-anchor="start" >Input</text>
+<text x="103" y="467" font-size="17" font-weight="500" fill="#142b54" text-anchor="start" >Required behavior and constraints</text>
+<text x="26" y="500" font-size="17" font-weight="700" fill="#096c64" text-anchor="start" >Review</text>
+<text x="103" y="500" font-size="17" font-weight="500" fill="#142b54" text-anchor="start" >Code passes tests for both.</text>
+</g>
+</svg>

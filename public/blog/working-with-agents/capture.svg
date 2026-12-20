@@ -1,38 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" width="720" height="338" role="img" aria-labelledby="title">
-<title id="title">An event goes to the calendar, a deadline to a reminder with a preparation note, and a new idea to the relevant project through a personal agent.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" width="720" height="376" role="img" aria-labelledby="title">
+<title id="title">A meeting notice sets a preparation reminder before the calendar event. An idea is filed under a project name for retrieval when that project resumes.</title>
 <defs>
-<marker id="head" markerWidth="7" markerHeight="7" refX="5.3" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#204fcb" stroke-width="1.4" stroke-linecap="round"/></marker>
-<pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(31)"><rect width="9" height="9" fill="#e1ebff"/><path d="M0 0 V9" stroke="#9dbaff" stroke-width="3"/></pattern>
-<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse" x="7" y="7"><circle cx="1" cy="1" r="0.88" fill="#d7e1f1"/></pattern>
+<marker id="head" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#204cc4" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="green" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#096c64" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(31)"><rect width="9" height="9" fill="#e3ebff"/><path d="M0 0 V9" stroke="#a8c0fa" stroke-width="3"/></pattern>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse" x="7" y="7"><circle cx="1" cy="1" r="0.9" fill="#d4dff2"/></pattern>
 </defs>
-<rect x="0" y="0" width="720" height="338" rx="0" fill="#f8faff" stroke="none" stroke-width="1.5"/><rect x="0" y="0" width="720" height="338" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="720" height="376" rx="0" fill="#f8faff" stroke="none" stroke-width="1.4"/><rect x="0" y="0" width="720" height="376" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.4"/>
 <g font-family="Helvetica Neue, Arial, sans-serif">
-<text x="30" y="39" font-size="15" font-weight="700" fill="#204fcb" text-anchor="start" letter-spacing="1.25">INPUT</text>
-<text x="341" y="39" font-size="15" font-weight="700" fill="#204fcb" text-anchor="middle" letter-spacing="1.25">ROUTE</text>
-<text x="479" y="39" font-size="15" font-weight="700" fill="#204fcb" text-anchor="start" letter-spacing="1.25">DESTINATION</text>
-<g transform="translate(29 74) scale(1)"><path d="M3 7 H29 V30 H3 Z M3 13 H29 M10 3 V10 M22 3 V10 M10 21 L14 25 L22 17" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
-<text x="77" y="98" font-size="21" text-anchor="start" fill="#142b54" font-weight="700">Event</text>
-<path d="M184 93 H242" stroke="#204fcb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#head)"/>
-<path d="M440 93 H468" stroke="#204fcb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#head)"/>
-<text x="485" y="90" font-size="21" text-anchor="start" fill="#142b54" font-weight="700">Calendar</text>
-<text x="485" y="116" font-size="18" text-anchor="start" fill="#485e7e" font-weight="500">When and where</text>
-<g transform="translate(29 165) scale(1)"><path d="M4 24 H28 L25 20 V14 A9 9 0 1 0 7 14 V20 Z M13 28 Q16 33 19 28 M16 5 V2" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
-<text x="77" y="189" font-size="21" text-anchor="start" fill="#142b54" font-weight="700">Deadline</text>
-<path d="M184 184 H242" stroke="#204fcb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#head)"/>
-<path d="M440 184 H468" stroke="#204fcb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#head)"/>
-<text x="485" y="181" font-size="21" text-anchor="start" fill="#142b54" font-weight="700">Reminder</text>
-<text x="485" y="207" font-size="18" text-anchor="start" fill="#485e7e" font-weight="500">When to prepare</text>
-<g transform="translate(29 256) scale(1)"><path d="M12 24 Q12 21 9 18 A10 10 0 1 1 23 18 Q20 21 20 24 Z M13 28 H19 M15 31 H17 M16 23 V16 L12 12 M16 16 L20 12" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
-<text x="77" y="280" font-size="21" text-anchor="start" fill="#142b54" font-weight="700">Idea</text>
-<path d="M184 275 H242" stroke="#204fcb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#head)"/>
-<path d="M440 275 H468" stroke="#204fcb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#head)"/>
-<text x="485" y="272" font-size="21" text-anchor="start" fill="#142b54" font-weight="700">Project notes</text>
-<text x="485" y="298" font-size="18" text-anchor="start" fill="#485e7e" font-weight="500">Where to pick up</text>
-<rect x="252" y="62" width="178" height="247" rx="9" fill="#e7eeff" stroke="#b6cafb" stroke-width="1.5"/>
-<g transform="translate(320 106) scale(1.28)"><path d="M11 8 A5 5 0 0 1 21 8 V16 A5 5 0 0 1 11 16 Z M6 15 A10 10 0 0 0 26 15 M16 25 V30 M10 30 H22" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
-<text x="341" y="179" font-size="23" text-anchor="middle" fill="#142b54" font-weight="700">Personal</text>
-<text x="341" y="205" font-size="23" text-anchor="middle" fill="#142b54" font-weight="700">agent</text>
-<text x="341" y="246" font-size="18" text-anchor="middle" fill="#485e7e" font-weight="500">Voice or text</text>
-<path d="M26 145 H202 M26 235 H202 M479 145 H690 M479 235 H690" stroke="#c3d1eb" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="28" y="36" font-size="16" font-weight="700" fill="#204cc4" text-anchor="start" letter-spacing="1">TIME-BASED REMINDER</text>
+<rect x="23" y="52" width="674" height="123" rx="6" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<path d="M91 113 H660" stroke="#204cc4" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#head)"/>
+<path d="M368 106 V90 H591 V106" stroke="#425777" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+<rect x="405" y="76" width="148" height="28" rx="0" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="478" y="95" font-size="18" font-weight="600" fill="#425777" text-anchor="middle" >Lead time</text>
+<text x="111" y="88" font-size="21" font-weight="700" fill="#142b54" text-anchor="middle" >Notice</text>
+<text x="111" y="151" font-size="18" font-weight="500" fill="#425777" text-anchor="middle" >Both times logged</text>
+<circle cx="111" cy="113" r="7" stroke="#204cc4" stroke-width="3.5" fill="#fff"/>
+<circle cx="368" cy="113" r="7" stroke="#204cc4" stroke-width="3.5" fill="#fff"/>
+<circle cx="591" cy="113" r="7" stroke="#204cc4" stroke-width="3.5" fill="#fff"/>
+<text x="368" y="151" font-size="20" font-weight="650" fill="#204cc4" text-anchor="middle" >Prep reminder</text>
+<text x="591" y="151" font-size="20" font-weight="650" fill="#142b54" text-anchor="middle" >Meeting starts</text>
+<text x="28" y="215" font-size="16" font-weight="700" fill="#096c64" text-anchor="start" letter-spacing="1">PROJECT-BASED RETRIEVAL</text>
+<rect x="23" y="233" width="182" height="117" rx="6" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<rect x="266" y="233" width="190" height="117" rx="6" fill="#d2efe9" stroke="#90cec5" stroke-width="1.4"/>
+<rect x="517" y="233" width="180" height="117" rx="6" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<text x="114" y="281" font-size="21" font-weight="700" fill="#142b54" text-anchor="middle" >New idea</text>
+<text x="114" y="312" font-size="19" font-weight="500" fill="#425777" text-anchor="middle" >Spoken note</text>
+<text x="361" y="281" font-size="21" font-weight="700" fill="#096c64" text-anchor="middle" >Project notes</text>
+<text x="361" y="312" font-size="19" font-weight="500" fill="#096c64" text-anchor="middle" >By project name</text>
+<text x="607" y="281" font-size="20" font-weight="700" fill="#142b54" text-anchor="middle" >Project resumes</text>
+<text x="607" y="312" font-size="19" font-weight="500" fill="#425777" text-anchor="middle" >Note retrieved</text>
+<path d="M214 291 H255" stroke="#096c64" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#green)"/>
+<path d="M465 291 H506" stroke="#096c64" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#green)"/>
 </g>
 </svg>

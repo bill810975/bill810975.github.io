@@ -1,204 +1,142 @@
 ---
-title: "How I Work with AI Agents"
-summary: "Why I let an agent keep track of deadlines, what I still have to know to do research, and how we plan to use agents on our student fieldwork team."
+title: "How I work with AI agents"
+summary: "A model of attention, criteria for evaluating agent work, and a proposed workflow for a student fieldwork team."
 date: 2026-12-20
 tags: ["Tutorial", "AI Agents", "中文 / English"]
 tutorial:
   zhTitle: "我怎么用 AI Agent"
-  zhSummary: "我怎么让 agent 帮我记事，做研究时哪些判断得自己做，以及我们打算怎么在实践支队里用 agent。"
+  zhSummary: "个人助理如何分担记事的负担，任务的验收标准如何影响 agent 的表现，以及实践支队如何共享讨论和工具。"
   cover: "/blog/working-with-agents/campus.webp"
 ---
 
 <h2 id="attention" class="pair">
 <span class="chapter-number">01</span>
-<span lang="zh-CN">我希望花在记事上的注意力是零</span>
-<span lang="en">I’d like to stop keeping track of things in my head</span>
+<span lang="zh-CN">注意力建模</span>
+<span lang="en">Attention modeling</span>
 </h2>
 
 <p id="next-week" class="pair">
-<span lang="zh-CN">假设下周有二三十件事要做，我多半记不全。比较烦的是，今天明明一件都不用做，我还得时不时琢磨一下自己是不是忘了什么。</span>
-<span lang="en">Suppose I have twenty or thirty things to do next week. I doubt I could name them all. What bothers me is that even if none of them needs doing today, I’ll still catch myself wondering what I’ve forgotten.</span>
+<span lang="zh-CN"><strong>一场下周才开的会，今天就可能占用注意力。</strong>日历记录了会议的起止时间，却不会显示参会者在做别的事时，有多少次想起还得确认地点、准备材料。</span>
+<span lang="en"><strong>A meeting scheduled for next week can take up attention today.</strong> A calendar records when the meeting starts and ends. It leaves out how often an attendee, busy with something else, remembers that the venue still needs checking or the materials still need preparing.</span>
 </p>
 
 <p id="stationary" class="pair">
-<span lang="zh-CN">我习惯把 attention 画成一张二维的图。横轴是时间，纵轴是同一时刻我能分配的精力。假设一共有十分精力，光是记着下周有哪几个会要开、手上还有几个 due、上次有什么问题没想完，就得用掉几分。我管这部分叫 <strong>stationary attention</strong>。</span>
-<span lang="en">I like to draw attention in two dimensions. Time runs across the page. At any given moment, I have, say, ten units of attention to divide up. Just keeping track of next week’s meetings, a few deadlines and a problem I meant to come back to takes up a few of those units. I call that slice <strong>stationary attention</strong>.</span>
+<span lang="zh-CN">图 1 的横轴表示时间，纵轴表示同一时刻注意力的分配。工作、骑车、休息各占一段时间，但三个时段里都可能惦记着下周的会。这个模型把切换活动后仍用于记挂待办事项的那部分注意力称为<strong>常驻注意力（stationary attention）</strong>。</span>
+<span lang="en">Figure 1 plots time horizontally and the allocation of attention vertically. The activity changes from focused work to cycling to rest, yet the same pending commitments can stay on a person’s mind throughout. The model calls the share devoted to remembering them across activities <strong>stationary attention</strong>.</span>
 </p>
 
 <figure id="attention-budget">
-<a class="diagram" href="/blog/working-with-agents/attention-budget.svg"><img src="/blog/working-with-agents/attention-budget.svg" width="720" height="334" alt="A continuous strip of pending thoughts takes up part of the attention available during work, exercise and a break." lang="en" loading="lazy" /></a>
-<figcaption class="pair"><span lang="zh-CN"><b>图 1</b>换件事做，最上面那一条还在。</span>
-<span lang="en"><b>Fig. 1</b>The hatched strip stays put even as I switch activities.</span></figcaption>
+<a class="diagram" href="/blog/working-with-agents/attention-budget.svg"><picture><source media="(max-width: 540px)" srcset="/blog/working-with-agents/attention-budget-mobile.svg" width="460" height="326" /><img src="/blog/working-with-agents/attention-budget.svg" width="720" height="382" alt="Stationary attention spans work, cycling and rest. Of the attention left, the current activity takes 100%, 30% and 0% respectively in this illustration." lang="en" loading="lazy" /></picture></a>
+<figcaption class="pair"><span lang="zh-CN"><b>图 1</b>斜线区表示常驻注意力。下方各列以剩余注意力为 100%，深蓝色表示当前活动占用的份额，绿色表示可用于其他思考的份额。比例仅作示意。</span>
+<span lang="en"><b>Fig. 1</b>The hatched band marks stationary attention. Each column divides what remains between the current activity and other thoughts. All proportions are illustrative.</span></figcaption>
 </figure>
 
 <p id="thinking" class="pair">
-<span lang="zh-CN">干活的时候，我希望能把剩下的精力全用在手头这件事上。骑车、健身大概只用得着其中的 30%，另外 70% 我就可以想别的。完全放空的时候，想什么都行。</span>
-<span lang="en">When I’m working, I want to give whatever attention I have left to the problem at hand. Riding a bike or working out might take only 30% of what’s left, leaving the other 70% free for whatever’s on my mind. On a break, I can think about anything I like.</span>
-</p>
-
-<figure id="attention-split">
-<a class="diagram" href="/blog/working-with-agents/attention-split.svg"><img src="/blog/working-with-agents/attention-split.svg" width="720" height="290" alt="Of the remaining attention, focused work uses all for the task, exercise might use 30 percent with 70 percent for other thoughts, and a break leaves it free to wander." lang="en" loading="lazy" /></a>
-<figcaption class="pair"><span lang="zh-CN"><b>图 2</b>这里把剩下的精力算作 100%。比例是我随手估的。</span>
-<span lang="en"><b>Fig. 2</b>Each bar represents the attention left over. The percentages are rough guesses.</span></figcaption>
-</figure>
-
-<p id="ideas" class="pair">
-<span lang="zh-CN">我有不少 idea 就是骑车的时候想出来的。<strong>我当然希望骑车的时候能想点别的，但我不希望想的是下周还有几个 due。</strong></span>
-<span lang="en">A lot of my ideas come to me on my bike. I like having that room to think. <strong>I’d hate to spend it counting how many deadlines I have next week.</strong></span>
+<span lang="zh-CN">研究者骑车时想到一个问题，可以顺着这个思路推敲解法，也可能因为怕忘，一路把问题默念好几遍。推敲解法可能产生新的想法，默念只为保留已有的想法。<strong>个人 agent 代为记录，目标是把后者占用的注意力降到零。</strong></span>
+<span lang="en">A researcher who thinks of a problem while cycling might explore a solution or simply repeat the question to avoid forgetting it. Exploring the problem can produce new ideas. Rehearsing it only preserves an existing one. <strong>The goal of delegating the record to a personal agent is to reduce the attention spent on rehearsal to zero.</strong></span>
 </p>
 
 <p id="events" class="pair">
-<span lang="zh-CN">所以我收到通知就随手转给 personal agent。开会的时间、地点加进 Calendar，有 due 就设个 Reminder。要是开会之前还得准备点东西，我就顺便告诉它，提前多久提醒我准备什么。</span>
-<span lang="en">So as soon as a notice comes in, I forward it to my personal agent. The time and place of a meeting go on my calendar. A deadline gets a reminder. If I need to prepare for a meeting, I also tell the agent what to remind me to do and how far in advance.</span>
+<span lang="zh-CN">一条会议通知可以产生两条记录。日历保存开会的时间和地点，提醒则写明需要准备的材料，在准备工作该开始时触发。作业也有两个时间点。提交期限相同，所需工时越长，开始的时间就得越早。</span>
+<span lang="en">A meeting notice can generate two records. The calendar holds the time and place. A reminder names the materials and goes off when preparation needs to begin. For an assignment, the deadline sets the latest submission time, while the work involved determines how far in advance to start.</span>
 </p>
 
 <p id="project-notes" class="pair">
-<span lang="zh-CN">记 idea 的时候我会多说一句。因为手上同时在做好几个 project，我得先告诉它这个想法跟哪个 project 有关，再把想法说一遍，让它记下来就行。我只是突然有了个 idea，又没打算现在就开始干活。</span>
-<span lang="en">Ideas take a little more care. I usually have several projects going at once, so I name the project first, then talk through whatever just occurred to me and ask the agent to write it down. Having an idea doesn’t mean I want to start working on it right now.</span>
+<span lang="zh-CN">临时想到的研究问题往往没有截止日期。研究者口述时带上项目名，agent 就能把想法归入相应的项目笔记。下次继续这个项目时，即使忘了记录日期，也能找回当时的思路。</span>
+<span lang="en">A research idea rarely comes with a date to act on it. Naming the project during dictation lets the agent file the idea with related notes. When the project resumes, the researcher can retrieve the idea without remembering when it occurred.</span>
 </p>
 
 <figure id="capture">
-<a class="diagram" href="/blog/working-with-agents/capture.svg"><img src="/blog/working-with-agents/capture.svg" width="720" height="338" alt="An event goes to the calendar, a deadline to a reminder with a preparation note, and a new idea to the relevant project through a personal agent." lang="en" loading="lazy" /></a>
-<figcaption class="pair"><span lang="zh-CN"><b>图 3</b>等到开会的时候才提醒我准备，那就晚了。</span>
-<span lang="en"><b>Fig. 3</b>By the time the meeting starts, it’s too late to remind me to prepare.</span></figcaption>
+<a class="diagram" href="/blog/working-with-agents/capture.svg"><picture><source media="(max-width: 540px)" srcset="/blog/working-with-agents/capture-mobile.svg" width="460" height="366" /><img src="/blog/working-with-agents/capture.svg" width="720" height="376" alt="A meeting notice sets a preparation reminder before the calendar event. An idea is filed under a project name for retrieval when that project resumes." lang="en" loading="lazy" /></picture></a>
+<figcaption class="pair"><span lang="zh-CN"><b>图 2</b>会议提醒按时间触发，项目笔记按项目名检索。记录想法时，无需决定何时开始处理。</span>
+<span lang="en"><b>Fig. 2</b>Time triggers a meeting reminder. A project name retrieves a note, so recording an idea does not require a decision about when to act on it.</span></figcaption>
 </figure>
 
 <p id="voice" class="pair">
-<span lang="zh-CN">我用 Instinct 做 personal agent。语音输入用的是 Typeless，主要因为用惯了。换成别的输入法也行，识别得准就好。要是说完还得逐字检查、改错，那记个事儿也太费劲了。</span>
-<span lang="en">I use Instinct as my personal agent and Typeless for dictation. I’ve been using Typeless for a while, but I’d be happy with any dictation app that gets the words right. If I have to proofread every sentence, even jotting down a thought becomes a chore.</span>
+<span lang="zh-CN">这套配置用 Typeless 转写语音，用 Instinct 管理日程、提醒和项目笔记。语音输入能省下多少精力，取决于转写后还得改多少字。如果每次口述都要停下来逐字校对，记录想法本身就会打断思路。</span>
+<span lang="en">In this setup, Typeless transcribes speech and Instinct manages events, reminders and notes. The cost of capturing an idea includes correcting the transcript. Having to proofread every entry can interrupt the very thought being recorded.</span>
 </p>
 
 <h2 id="work" class="pair">
 <span class="chapter-number">02</span>
-<span lang="zh-CN">你怎么知道 agent 做得好不好？</span>
-<span lang="en">How do you judge an agent’s work?</span>
+<span lang="zh-CN">Agent 的评估标准</span>
+<span lang="en">Evaluating an agent’s work</span>
 </h2>
 
 <p id="defense" class="pair">
-<span lang="zh-CN">看完别人的答辩，你觉得人家这套 PPT 做得比自己的好多了。好在哪儿？要是现在让你回去改自己的 PPT，你会改什么？</span>
-<span lang="en">You’ve probably sat through someone else’s project defense and thought, “Their slides are so much better than mine.” What made them better? What would you change about your own slides?</span>
+<span lang="zh-CN">评委能判断两套答辩幻灯片哪一套讲得更清楚，未必能说出另一套该怎么改。对负责改稿的 agent 来说，<strong>听众从哪一步开始跟不上、那一步缺了什么前提</strong>，比两套幻灯片的排名更有用。</span>
+<span lang="en">A reviewer may be able to pick the clearer of two slide decks without knowing how to improve the other. An agent revising the weaker deck learns more from <strong>where the audience lost the thread and which premise was missing</strong> than from the ranking alone.</span>
 </p>
 
 <p id="criteria" class="pair">
-<span lang="zh-CN">能看出两套 PPT 有差距，和能回答这两个问题，是两回事。换我来做，我得先想清楚自己打算怎么讲这场答辩，才知道别人的 PPT 哪儿值得学，自己的又该怎么改。写 report 也一样。</span>
-<span lang="en">I think a lot of us can spot the better deck but struggle with those two questions. I have to think through how I’d give the talk myself before I can see why the speaker made those choices and what I’d change in my own slides. I run into the same problem with reports.</span>
-</p>
-
-<p id="instructions" class="pair">
-<span lang="zh-CN">我觉得现在的 agent 已经过了一个坎。先不讨论模型压根不肯干的情况。碰到它没做好，我会先想一下，<strong>那条我觉得理所当然的原则，我到底有没有告诉过它？</strong></span>
-<span lang="en">I think today’s agents have crossed a threshold. Unless a model has refused the task outright, the first thing I ask myself when it does a poor job is <strong>“Did I ever tell it about the rule I took for granted?”</strong></span>
-</p>
-
-<p id="constraints" class="pair">
-<span lang="zh-CN">如果我连别人的 PPT 好在哪儿都讲不出来，这条原则自然也就没法写进 context。有些要求一旦讲清楚了，甚至可以直接在 environment 里加约束。</span>
-<span lang="en">If I can’t explain what I liked about those slides, I can hardly put that information into the agent’s context. Once I can articulate a requirement, I can sometimes go a step further and enforce it in the working environment.</span>
-</p>
-
-<p id="research-engineering" class="pair">
-<span lang="zh-CN">做 research 和 engineering，我一般会把自己的思路从头到尾讲一遍。当初看到了什么机会，打算解决什么问题，具体怎么做。一件事有好几种做法时，我也会讲我觉得哪种实现更优雅，怎么做效率更高。这个 agent 平时在哪儿容易出问题，我就在那儿多交代几句。</span>
-<span lang="en">For research and engineering, I usually walk the agent through my thinking. What opportunity do I see, why is it worth pursuing, and how would I go about it? I also have preferences about what makes an implementation elegant and how to work efficiently. Once I’ve worked with an agent for a while, I know where it tends to need more guidance.</span>
-</p>
-
-<p id="review" class="pair">
-<span lang="zh-CN">交代完就丢给它自己干一阵，回头我再来验收。能自动验收的就自动验收。</span>
-<span lang="en">I give it all of that up front, leave it to work on its own for a while, then come back to review the result. I automate whatever checks I can.</span>
+<span lang="zh-CN">起草前，讲者把答辩目标和听众已有的背景知识写进上下文（context），agent 据此安排讲述顺序。验收时，讲者沿着论证逐步检查，确认每个必要的前提在第一次用到之前都已交代清楚。</span>
+<span lang="en">Before drafting, the speaker supplies the goal of the defense and the audience’s background in the agent’s context. The agent uses both to order the material. At review time, the speaker checks whether the talk establishes each premise before relying on it.</span>
 </p>
 
 <figure id="work-review">
-<a class="diagram" href="/blog/working-with-agents/work-review.svg"><img src="/blog/working-with-agents/work-review.svg" width="720" height="316" alt="Four questions about giving a talk, evaluating a report, spotting a research opportunity and judging an implementation." lang="en" loading="lazy" /></a>
-<figcaption class="pair"><span lang="zh-CN"><b>图 4</b>做研究和做工程时，最后两行往往得一起看。</span>
-<span lang="en"><b>Fig. 4</b>In research and engineering, I usually think through the last two rows together.</span></figcaption>
+<a class="diagram" href="/blog/working-with-agents/work-review.svg"><picture><source media="(max-width: 540px)" srcset="/blog/working-with-agents/work-review-mobile.svg" width="460" height="538" /><img src="/blog/working-with-agents/work-review.svg" width="720" height="393" alt="Slides are judged against the planned talk, reports against their evidence, research methods against the question, and implementations against their constraints." lang="en" loading="lazy" /></picture></a>
+<figcaption class="pair"><span lang="zh-CN"><b>图 3</b>同一项目可以有多套验收标准。工程实现符合设计要求，研究方法仍可能回答不了最初的问题。</span>
+<span lang="en"><b>Fig. 3</b>Research and engineering often share a project. An implementation can match its specification even when the method cannot answer the research question.</span></figcaption>
 </figure>
 
-<p id="taste" class="pair">
-<span lang="zh-CN">那如果你自己都不知道什么是好的工程，什么是优雅的实现，你凭什么指望一个 agent 能做出来？</span>
-<span lang="en">If you don’t know what good engineering looks like, or what makes an implementation elegant, why would you expect an agent to figure it out?</span>
+<p id="research-engineering" class="pair">
+<span lang="zh-CN">研究者向 agent 提供选题依据、待解决的问题和拟采用的方法。同一方法有多种实现时，研究者还要说明如何权衡实现的简洁性与开发效率。如果某个模型反复犯同一种错，而程序又能识别并阻止这类操作，工作环境（environment）就可以直接施加相应的约束。</span>
+<span lang="en">For research, the context includes the motivation, the open question and a proposed method. Choosing an implementation also involves weighing simplicity against development effort. If a model repeatedly makes an error that software can prevent, the working environment can enforce the relevant constraint directly.</span>
 </p>
 
-<p id="exception" class="pair">
-<span lang="zh-CN">当然，有时候它还真能。</span>
-<span lang="en">Well, sometimes it does.</span>
+<p id="review" class="pair">
+<span lang="zh-CN">Agent 独立工作一段时间后，程序检查可自动判定的条件，其余结果由负责人验收。<strong>若某项要求直到验收时才提出，结果不符合这项要求，并不能说明模型没有遵循指令。</strong></span>
+<span lang="en">After the agent works independently for a while, software checks the conditions it can evaluate and a reviewer assesses the rest. <strong>Missing a requirement introduced only at review time does not establish that the model ignored an instruction.</strong></span>
 </p>
 
 <p id="experts" class="pair">
-<span lang="zh-CN">你不懂，训模型的人可能找过懂的人。我的直觉是，如果基模厂商恰好找了一批专家，专门针对你这个场景调过模型，那你什么都不教它，大概也能拿到这批专家的平均水平。</span>
-<span lang="en">You might know very little about the task, but the people who trained the model may have hired someone who knows quite a bit. My hunch is that if a lab brought in a group of experts to tune a model for your particular use case, you might get roughly the average performance of that group without offering much guidance yourself.</span>
+<span lang="zh-CN">即使上下文没写明某项标准，agent 也可能满足它。一种解释是模型在训练中学到了领域专家的偏好。更强的假设是，专项调优后的模型能在同类任务上接近参与调优的专家的平均水平。要检验这一假设，可以让模型和这批专家独立完成同一组新任务，再按同一标准评分。</span>
+<span lang="en">An agent may also satisfy an unstated criterion. Training may have taught the model the preferences of domain experts. A stronger, untested hypothesis is that a model tuned for a particular task can approach the average performance of the experts involved. One way to test this is to have the model and those experts independently complete the same set of new tasks and score the results under a common rubric.</span>
 </p>
 
 <p id="ood" class="pair">
-<span lang="zh-CN">但越是前沿的研究，做过这件事的人就越少。碰上模型没怎么见过的任务（out of distribution，OOD），就得靠你自己的 taste 了。我觉得拿这种任务试模型也挺好。哪个听话，哪个有自己的想法，各自擅长干什么，这时候反倒容易看出来。</span>
-<span lang="en">The further you push into a research problem, though, the fewer people have done the work before. On tasks that are unfamiliar to the model, often called out-of-distribution (OOD) tasks, your own taste matters a great deal. I like trying different models on these problems. It’s easier to tell which ones follow instructions closely, which go their own way, and what each is good at.</span>
+<span lang="zh-CN">前沿研究能借鉴的先例往往更少。任务一旦偏离模型的训练分布（out of distribution，OOD），已有经验能迁移多少就很难预料。此时，研究者对选题和方法的判断（taste）更重要。给不同模型相同的目标和约束，也更容易看出哪些模型严格按既定方案执行，哪些会主动提出别的路径。</span>
+<span lang="en">Frontier research often offers fewer precedents. When a task falls outside a model’s training distribution (OOD), it is hard to predict how well prior experience will transfer. The researcher’s judgment, or taste, in choosing questions and methods then matters more. Giving models the same goal and constraints can reveal which follow the proposed method closely and which suggest alternatives.</span>
 </p>
 
 <p id="questions" class="pair">
-<span lang="zh-CN">这也影响我怎么选题。假如我想研究一件事，随便拿个模型一试，它已经做得很好了，我会怀疑模型厂商内部是不是早就有大量类似的数据了。那我倾向于先把这件事当成一个常规任务。</span>
-<span lang="en">That also affects how I choose research problems. If I try an off-the-shelf model on a task I want to study and it already does very well, I start to wonder how much similar data the lab might have had. I’m inclined to treat the task itself as routine for now.</span>
-</p>
-
-<p id="failure" class="pair">
-<span lang="zh-CN">我更感兴趣的是，<strong>它还有什么做不了？有没有哪件事它做得特别差？为什么？</strong>搞清楚这个“为什么”，本身就可能是个很好的研究问题，或者工程问题。</span>
-<span lang="en">I’m much more interested in a few follow-up questions. <strong>What can’t the model do yet? Where does it do particularly badly, and why?</strong> Figuring out why could be a research or engineering problem in its own right.</span>
+<span lang="zh-CN">模型能稳定完成一项任务，可能是因为训练时接触过大量相似数据。但仅凭表现，无法反推训练集的构成。选题时，研究者可以先把模型已经擅长的部分当作常规工作，再考察<strong>哪些条件一旦改变，模型就会从稳定成功转为反复失败</strong>。解释这种变化，本身就可能是一个研究问题。</span>
+<span lang="en">Reliable performance could reflect exposure to many similar examples, but the result alone cannot reveal the training data. A researcher can treat the parts the model handles reliably as routine and look for <strong>conditions that turn consistent success into repeated failure</strong>. Explaining that change can be a research problem in its own right.</span>
 </p>
 
 <h2 id="team" class="pair">
 <span class="chapter-number">03</span>
-<span lang="zh-CN">我们打算在实践支队里怎么用 agent</span>
-<span lang="en">How we plan to use agents on our fieldwork team</span>
+<span lang="zh-CN">AI 原生组织实践</span>
+<span lang="en">An AI-native organization in practice</span>
 </h2>
 
 <p id="follow-up" class="pair">
-<span lang="zh-CN">假设我给 A、B、C 各分了一件事。过两天，我还得记着提醒 A、提醒 B、提醒 C。明明是三个人的 TODO，怎么我还得再记一遍？</span>
-<span lang="en">Say I give A, B and C a task each. A couple of days later I have to remember to remind A, then B, then C. How did three other people’s to-do lists end up back in my head?</span>
+<span lang="zh-CN">实践支队把三项任务分给三名队员后，如果仍由队长逐一催办，队长就得记住三个人的待办事项。<strong>分工减少了队长亲自执行的工作，却未必减少跟进任务所占的常驻注意力。</strong></span>
+<span lang="en">A team leader who assigns three tasks to three members but still sends every follow-up has to remember all three commitments. <strong>Delegation reduces the work the leader performs, yet the stationary attention spent tracking it may stay the same.</strong></span>
 </p>
 
 <p id="task-list" class="pair">
-<span lang="zh-CN">这就是前面说的 stationary attention。所以在这次实践支队里，我想让 agent 定期去看大家的 TODO，谁的事情还没做完，就直接去提醒谁。</span>
-<span lang="en">That’s stationary attention again. For our upcoming fieldwork, I’d like an agent to check the team’s to-do list periodically and remind the people who still have something outstanding.</span>
-</p>
-
-<p id="channels" class="pair">
-<span lang="zh-CN">还有一件事我觉得挺浪费时间。大家已经在群里讨论了半天，各自有什么顾虑也都讲过了。轮到我让 agent 干活，为什么还得由我把刚才那一大段讨论重新讲给它听？</span>
-<span lang="en">There’s another thing that bothers me. We’ve just spent ages in a group chat discussing a task. Everyone has laid out their concerns. Why should I have to retell the whole conversation when I ask an agent to do the work?</span>
+<span lang="zh-CN">支队计划让 agent 定期检查共享任务表。负责人一栏决定提醒发给谁，完成状态决定提醒何时停止。如果队员已经办完了事，却还没更新状态，agent 仍会继续提醒。</span>
+<span lang="en">The fieldwork team plans to have an agent check a shared task list periodically. The assignee determines who gets a reminder, and the completion status determines when reminders stop. A task marked as open will keep triggering reminders even after the work is done.</span>
 </p>
 
 <p id="workspace" class="pair">
-<span lang="zh-CN">我们打算用类似 Slack 的 public channel 讨论支队的事，文件放进共享的 workspace。两边都对支队成员和 agent 开放。这样哪怕我之前根本没参与讨论，今天刚接到任务，也可以直接让 agent 去翻记录。</span>
-<span lang="en">We plan to discuss team business in public channels, much like the ones in Slack, and keep our files in a shared workspace. Team members and agents can read both. Even if I missed the whole discussion, I can ask the agent to catch me up when I take on a task.</span>
-</p>
-
-<p id="handoff" class="pair">
-<span lang="zh-CN">“我现在要做这件事，你去 IM 和 workspace 里帮我翻一下，之前大家都讨论过什么？有什么是我需要特别注意的？”</span>
-<span lang="en">“I’m taking this on now. Can you look through our chats and the workspace? What did people discuss, and what should I watch out for?”</span>
-</p>
-
-<p id="photos" class="pair">
-<span lang="zh-CN">当天拍的照片也可以直接扔进 workspace，让它自己去分类归档。</span>
-<span lang="en">We can also drop the day’s photos into the workspace and have the agent sort and file them.</span>
+<span lang="zh-CN">交接任务时，文件通常能说明工作进展，却未必能解释当初为什么这样决定。支队计划在队内公开的频道里讨论方案，把材料存进共享工作区。接手任务的队员即使没参加过讨论，也能让 agent 对照聊天记录和文件，整理出已定的方案、各方的顾虑和仍待解决的问题。队员把当天拍摄的照片上传到工作区后，agent 还可以分类归档。</span>
+<span lang="en">Files can show how far a task has progressed while leaving little trace of why a decision was made. The team plans to keep discussions in channels open to its members and store files in a shared workspace. An agent can consult both to brief a new assignee on decisions, concerns and open questions. It can also sort the day’s photos in the workspace.</span>
 </p>
 
 <figure id="team-context">
-<a class="diagram" href="/blog/working-with-agents/team-context.svg"><img src="/blog/working-with-agents/team-context.svg" width="720" height="340" alt="The team agent can summarize past discussions, follow up on tasks and sort photos using team channels and a shared workspace. Private files stay on each person’s device." lang="en" loading="lazy" /></a>
-<figcaption class="pair"><span lang="zh-CN"><b>图 5</b>支队内部共享讨论和材料，涉及个人隐私的数据留在各自的设备上。</span>
-<span lang="en"><b>Fig. 5</b>The team shares discussions and files. Personal data stays on each member’s device.</span></figcaption>
+<a class="diagram" href="/blog/working-with-agents/team-context.svg"><picture><source media="(max-width: 540px)" srcset="/blog/working-with-agents/team-context-mobile.svg" width="460" height="496" /><img src="/blog/working-with-agents/team-context.svg" width="720" height="467" alt="In the proposed team workflow, discussions and files inform handoffs, open tasks trigger reminders, and shared expense tools process private details on each member’s device." lang="en" loading="lazy" /></picture></a>
+<figcaption class="pair"><span lang="zh-CN"><b>图 4</b>虚线上方是支队共享的记录和工具。报销时，工具在队员本地运行，个人资料无需上传至共享工作区。</span>
+<span lang="en"><b>Fig. 4</b>The proposed setup shares the records and tools above the dashed line. The expense tool runs locally, so personal details can stay on each member’s device.</span></figcaption>
 </figure>
-
-<p id="claims" class="pair">
-<span lang="zh-CN">再说报销。假如支队里每个人都要报销，是不是每个人都得学一遍怎么报销？</span>
-<span lang="en">What about expenses? If we all need to file expense claims, do we all have to learn the whole procedure from scratch?</span>
-</p>
 
 <p id="skill" class="pair">
-<span lang="zh-CN">我觉得像报销、填表这种高频又有规律的事，支队里有一个人搞明白就够了。把具体操作封装成 CLI（命令行工具），再写一个 skill，告诉 agent 什么时候用这个工具、怎么用。</span>
-<span lang="en">For things we do often that follow a predictable procedure, like filing claims or filling out forms, I’d like one person to work out the steps. They can build a command-line tool (CLI) to carry them out and write a skill that tells the agent when and how to use the tool.</span>
+<span lang="zh-CN">报销时，每名队员都得提供个人资料，整套报销流程却只需一名队员梳理一次。这名队员可以把填表操作封装成命令行工具（CLI），再把调用条件和步骤写成一份 skill。</span>
+<span lang="en">Every member filing an expense claim has to supply personal details, but only one person needs to work out the procedure. That person can build a command-line tool (CLI) to fill out the form and write a skill specifying when and how to invoke it.</span>
 </p>
 
-<figure id="skill-cli">
-<a class="diagram" href="/blog/working-with-agents/skill-cli.svg"><img src="/blog/working-with-agents/skill-cli.svg" width="720" height="230" alt="A team member asks for help filing expenses. The agent reads the shared skill, runs the CLI and fills in the form locally." lang="en" loading="lazy" /></a>
-<figcaption class="pair"><span lang="zh-CN"><b>图 6</b>大家可以共用一套报销工具，各自在本地填自己的信息。</span>
-<span lang="en"><b>Fig. 6</b>Everyone can use the same tool and fill in their personal details locally.</span></figcaption>
-</figure>
-
-<p id="expense-request" class="pair">
-<span lang="zh-CN">这么一来，支队里其他人用不着知道这个 CLI 怎么调，甚至用不着知道有这么个 CLI。跟自己的 agent 说一句“你去帮我报销一下”，它自己就会去读 skill、调 CLI。</span>
-<span lang="en">Nobody else on the team needs to learn the commands, or even know there’s a CLI. They can just say, “Help me file my expenses.” The agent reads the skill and runs the tool.</span>
+<p id="claims" class="pair">
+<span lang="zh-CN">其他队员只需提出报销请求。个人 agent 读取共用的 skill，在本地调用 CLI 生成表格。规则变更时，维护者更新一份说明或工具，其他队员就能沿用新的流程。</span>
+<span lang="en">When a member requests reimbursement, the personal agent reads the shared skill and runs the CLI locally to fill out the form. If the procedure changes, the maintainer updates the shared instructions or tool once for the whole team.</span>
 </p>

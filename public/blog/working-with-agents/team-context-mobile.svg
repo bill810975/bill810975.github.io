@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 496" width="460" height="496" role="img" aria-labelledby="title">
+<title id="title">In the proposed team workflow, discussions and files inform handoffs, open tasks trigger reminders, and shared expense tools process private details on each member’s device.</title>
+<defs>
+<marker id="head" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#204cc4" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="green" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#096c64" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(31)"><rect width="9" height="9" fill="#e3ebff"/><path d="M0 0 V9" stroke="#a8c0fa" stroke-width="3"/></pattern>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse" x="7" y="7"><circle cx="1" cy="1" r="0.9" fill="#d4dff2"/></pattern>
+</defs>
+<rect x="0" y="0" width="460" height="496" rx="0" fill="#f8faff" stroke="none" stroke-width="1.4"/><rect x="0" y="0" width="460" height="496" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.4"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<text x="17" y="32" font-size="16" font-weight="700" fill="#204cc4" text-anchor="start" letter-spacing="1">SHARED WITHIN THE TEAM</text>
+<rect x="14" y="51" width="194" height="72" rx="5" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<rect x="252" y="51" width="194" height="72" rx="5" fill="#e7efff" stroke="#bccbe6" stroke-width="1.4"/>
+<text x="111" y="80" font-size="18" font-weight="700" fill="#142b54" text-anchor="middle" >Channel and files</text>
+<text x="111" y="105" font-size="16" font-weight="500" fill="#425777" text-anchor="middle" >Chats and materials</text>
+<path d="M216 87 H243" stroke="#204cc4" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#head)"/>
+<text x="349" y="80" font-size="18" font-weight="700" fill="#142b54" text-anchor="middle" >Task handoff</text>
+<text x="349" y="105" font-size="16" font-weight="500" fill="#425777" text-anchor="middle" >Decisions and issues</text>
+<rect x="14" y="138" width="194" height="72" rx="5" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<rect x="252" y="138" width="194" height="72" rx="5" fill="#e7efff" stroke="#bccbe6" stroke-width="1.4"/>
+<text x="111" y="167" font-size="18" font-weight="700" fill="#142b54" text-anchor="middle" >Task list</text>
+<text x="111" y="192" font-size="16" font-weight="500" fill="#425777" text-anchor="middle" >Assignee and status</text>
+<path d="M216 174 H243" stroke="#204cc4" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#head)"/>
+<text x="349" y="167" font-size="18" font-weight="700" fill="#142b54" text-anchor="middle" >Reminders</text>
+<text x="349" y="192" font-size="16" font-weight="500" fill="#425777" text-anchor="middle" >Only for open tasks</text>
+<rect x="14" y="225" width="432" height="69" rx="5" fill="#e7efff" stroke="#bccbe6" stroke-width="1.4"/>
+<text x="230" y="252" font-size="19" font-weight="700" fill="#142b54" text-anchor="middle" >Expense workflow</text>
+<text x="230" y="276" font-size="17" font-weight="500" fill="#425777" text-anchor="middle" >Skill (procedure) + CLI (operations)</text>
+<path d="M12 329H210 M248 329H448" stroke="#425777" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<text x="16" y="358" font-size="16" font-weight="700" fill="#096c64" text-anchor="start" letter-spacing="1">LOCAL DEVICE</text>
+<path d="M230 296 V378" stroke="#096c64" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#green)"/>
+<text x="242" y="320" font-size="16" font-weight="600" fill="#204cc4" text-anchor="start" >Shared tools</text>
+<rect x="12" y="385" width="114" height="93" rx="5" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<rect x="158" y="385" width="144" height="93" rx="5" fill="#d2efe9" stroke="#90cec5" stroke-width="1.4"/>
+<rect x="334" y="385" width="114" height="93" rx="5" fill="#fff" stroke="#bccbe6" stroke-width="1.4"/>
+<text x="69" y="412" font-size="17" font-weight="700" fill="#142b54" text-anchor="middle" >Private data</text>
+<text x="69" y="438" font-size="16" font-weight="500" fill="#425777" text-anchor="middle" >Member</text>
+<text x="69" y="459" font-size="16" font-weight="500" fill="#425777" text-anchor="middle" >details</text>
+<path d="M133 432 H151" stroke="#096c64" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#green)"/>
+<text x="230" y="412" font-size="17" font-weight="700" fill="#096c64" text-anchor="middle" >Personal agent</text>
+<text x="230" y="438" font-size="16" font-weight="500" fill="#096c64" text-anchor="middle" >Runs CLI</text>
+<text x="230" y="459" font-size="16" font-weight="500" fill="#096c64" text-anchor="middle" >locally</text>
+<path d="M309 432 H326" stroke="#096c64" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#green)"/>
+<text x="391" y="410" font-size="17" font-weight="700" fill="#142b54" text-anchor="middle" >Expense</text>
+<text x="391" y="431" font-size="17" font-weight="700" fill="#142b54" text-anchor="middle" >form</text>
+<text x="391" y="458" font-size="16" font-weight="500" fill="#425777" text-anchor="middle" >Completed</text>
+</g>
+</svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="title">
-<title id="title">Team channels and a shared workspace feed a handoff with links, task follow-ups and organized photos. Private files remain on the owner’s device.</title>
+<title id="title">The team agent can summarize past discussions, follow up on tasks and sort photos using team channels and a shared workspace. Private files stay on each person’s device.</title>
 <defs>
 <marker id="head" markerWidth="7" markerHeight="7" refX="5.3" refY="3.5" orient="auto"><path d="M1 1 L5.5 3.5 L1 6" fill="none" stroke="#204fcb" stroke-width="1.4" stroke-linecap="round"/></marker>
 <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(31)"><rect width="9" height="9" fill="#e1ebff"/><path d="M0 0 V9" stroke="#9dbaff" stroke-width="3"/></pattern>
@@ -11,7 +11,7 @@
 <text x="463" y="39" font-size="15" font-weight="700" fill="#204fcb" text-anchor="start" letter-spacing="1.25">WHAT YOU GET</text>
 <g transform="translate(26 78) scale(1)"><path d="M3 3 H29 V23 H14 L7 29 V23 H3 Z M9 10 H23 M9 16 H18" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
 <text x="72" y="88" font-size="21" text-anchor="start" fill="#142b54" font-weight="700">Channels</text>
-<text x="72" y="114" font-size="18" text-anchor="start" fill="#485e7e" font-weight="500">Decisions</text>
+<text x="72" y="114" font-size="18" text-anchor="start" fill="#485e7e" font-weight="500">Discussions</text>
 <g transform="translate(26 188) scale(1)"><path d="M2 9 V5 H13 L17 9 H30 V27 H2 Z M2 14 H30" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
 <text x="72" y="197" font-size="21" text-anchor="start" fill="#142b54" font-weight="700">Workspace</text>
 <text x="72" y="223" font-size="18" text-anchor="start" fill="#485e7e" font-weight="500">Files and tasks</text>
@@ -25,7 +25,7 @@
 <circle cx="429" cy="151" r="3" fill="#204fcb"/>
 <path d="M429 79 H459" stroke="#204fcb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#head)"/>
 <g transform="translate(476 63) scale(0.95)"><path d="M5 2 H21 L28 9 V30 H5 Z M21 2 V9 H28 M11 14 H22 M11 19 H22 M11 24 H18" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
-<text x="523" y="86" font-size="20" text-anchor="start" fill="#142b54" font-weight="700">Linked handoff</text>
+<text x="523" y="86" font-size="20" text-anchor="start" fill="#142b54" font-weight="700">Briefing notes</text>
 <path d="M429 151 H459" stroke="#204fcb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#head)"/>
 <g transform="translate(476 135) scale(0.95)"><path d="M4 24 H28 L25 20 V14 A9 9 0 1 0 7 14 V20 Z M13 28 Q16 33 19 28 M16 5 V2" stroke="#204fcb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
 <text x="523" y="158" font-size="20" text-anchor="start" fill="#142b54" font-weight="700">Task follow-ups</text>

@@ -12,7 +12,6 @@ const { post, mode } = Astro.props;
 const { data, id } = post;
 const tutorial = data.tutorial!;
 const english = mode === 'en';
-const compare = mode === 'compare';
 const title = english ? data.title : tutorial.zhTitle;
 const summary = english ? data.summary : tutorial.zhSummary;
 const base = `/blog/${id}/`;
@@ -36,33 +35,7 @@ const modes = [
         ))}
       </nav>
     </div>
-    <header class="lesson-intro">
-      <div>
-        <div class="kicker" lang="en">Yao Class <span>/</span> Tutorial</div>
-        <h1>{title}</h1>
-        {compare && <p class="second-title" lang="en">{data.title}</p>}
-        <p class="dek">{summary}</p>
-        {compare && <p class="dek" lang="en">{data.summary}</p>}
-        <div class="byline">
-          <a href="/">{english ? 'Muheng Li' : '李沐恒'}</a>
-          <time datetime={data.date.toISOString().slice(0, 10)}>
-            {data.date.toLocaleDateString(english ? 'en-US' : 'zh-CN', {
-              year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
-            })}
-          </time>
-        </div>
-      </div>
-      <img src={tutorial.cover} width="1050" height="700" fetchpriority="high" alt={tutorial.coverAlt} lang="en" />
-    </header>
-    <nav class="chapter-index" aria-label={english ? 'Chapters' : '章节'}>
-      {tutorial.chapters.map((item, index) => (
-        <a href={`#${item.id}`}>
-          <span class="chapter-number">0{index + 1}</span>
-          <span>{english ? item.en : item.zh}{compare && <small lang="en">{item.en}</small>}</span>
-          <span aria-hidden="true">↓</span>
-        </a>
-      ))}
-    </nav>
+    <h1>{title}</h1>
     <div class="lesson"><slot /></div>
     <dialog class="diagram-viewer" aria-label={english ? 'Enlarged figure' : '放大查看'}>
       <form method="dialog"><button type="submit">{english ? 'Close ×' : '关闭 ×'}</button></form>
